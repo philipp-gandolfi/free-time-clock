@@ -1,0 +1,173 @@
+{
+  "data_status": "SYNTHETIC",
+  "as_of": "2026-12-06",
+  "limits": "Interpretation of normalized evidence. Verify the original invoice, attachments, policy and issue-date evidence. Empty extracted fields can reflect extraction gaps. Certification presence is checked; truth and liability require human review. Not legal advice. No determination of an amount payable.",
+  "regulation": "https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541",
+  "invoice_rows": 1,
+  "event_rows": 7,
+  "findings": [
+    {
+      "rule": "DD-002",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "billed_party_basis",
+      "detail": "Normalized invoice field is empty; verify the original invoice and attachments.",
+      "section": "541.6(a)(4)",
+      "severity": "error",
+      "title": "Invoice identifying information needs review"
+    },
+    {
+      "rule": "DD-005",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "dispute_instructions",
+      "detail": "Normalized invoice field is empty; verify the original invoice and attachments.",
+      "section": "541.6(d)(2)",
+      "severity": "error",
+      "title": "Invoice dispute information needs review"
+    },
+    {
+      "rule": "DD-006",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "cert_fmc_rules",
+      "detail": "Normalized invoice field is empty; verify the original invoice and attachments.",
+      "section": "541.6(e)(1)",
+      "severity": "error",
+      "title": "Invoice certification needs review"
+    },
+    {
+      "rule": "DD-009",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "issued_on",
+      "detail": "Recorded issuance interval is 31 calendar days; threshold is 30.",
+      "section": "541.7(a)",
+      "severity": "error",
+      "title": "Direct issuance exceeds 30 calendar days"
+    },
+    {
+      "rule": "DD-013",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "request_days_from_issue",
+      "detail": "Normalized request terms allow fewer than 30 calendar days.",
+      "section": "541.6(d)(3), 541.8(a)",
+      "severity": "error",
+      "title": "Request window is shorter than 30 calendar days"
+    },
+    {
+      "rule": "DD-013",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "request_deadline",
+      "detail": "Recorded request deadline is fewer than 30 calendar days after issuance.",
+      "section": "541.6(d)(3), 541.8(a)",
+      "severity": "error",
+      "title": "Request window is shorter than 30 calendar days"
+    },
+    {
+      "rule": "DD-015",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "request_received_on",
+      "detail": "No request receipt recorded; response attempt interval is unmeasured.",
+      "section": "541.7(c), 541.8",
+      "severity": "info",
+      "title": "Dispute timing lacks a measurable input"
+    },
+    {
+      "rule": "DD-019",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "free_time",
+      "detail": "Invoice free-time fields differ from event replay under the supplied policy.",
+      "section": "541.6(b)(3)\u2013(5)",
+      "severity": "warning",
+      "title": "Free time differs from the supplied policy model"
+    },
+    {
+      "rule": "DD-020",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "charged_dates",
+      "detail": "Billed dates and modeled eligible dates differ. Review closures, exemptions and policy.",
+      "section": "541.6(b)(8)",
+      "severity": "warning",
+      "title": "Billed dates differ from the supplied policy model"
+    },
+    {
+      "rule": "DD-024",
+      "file": "review-invoices.csv",
+      "line": 3,
+      "field": "invoice_total",
+      "detail": "Invoice total differs from the sum of date-specific rates across its rows.",
+      "section": "541.6(c)(1), (3)",
+      "severity": "error",
+      "title": "Invoice total differs from date-specific rates"
+    }
+  ],
+  "measurements": {
+    "3": [
+      {
+        "name": "invoice_lag",
+        "start_field": "last charged date",
+        "end_field": "invoice_date",
+        "start": "2026-11-05",
+        "end": "2026-12-06",
+        "basis": "calendar",
+        "days": 31,
+        "exclusion": ""
+      },
+      {
+        "name": "issuance_clock",
+        "start_field": "last charged date",
+        "end_field": "issued_on",
+        "start": "2026-11-05",
+        "end": "2026-12-06",
+        "basis": "calendar",
+        "days": 31,
+        "exclusion": ""
+      },
+      {
+        "name": "free_time",
+        "start_field": "first eligible free date or counting start",
+        "end_field": "last eligible free date or counting start",
+        "start": "2026-11-01",
+        "end": "2026-11-04",
+        "basis": "calendar",
+        "days": 4,
+        "exclusion": ""
+      },
+      {
+        "name": "chargeable_days",
+        "start_field": "counting_start after free time, capped at end event",
+        "end_field": "closing event",
+        "start": "2026-11-05",
+        "end": "2026-11-06",
+        "basis": "calendar",
+        "days": 2,
+        "exclusion": ""
+      }
+    ]
+  },
+  "modeled_dates": {
+    "3": {
+      "start_event": "2026-11-01",
+      "end_event": "2026-11-06",
+      "counting_start": "2026-11-01",
+      "end_included": true,
+      "basis": "calendar",
+      "free_dates": [
+        "2026-11-01",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04"
+      ],
+      "candidate_dates": [
+        "2026-11-05",
+        "2026-11-06"
+      ]
+    }
+  }
+}

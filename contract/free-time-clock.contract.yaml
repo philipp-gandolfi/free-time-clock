@@ -1,0 +1,339 @@
+# Implementation interpretation of public regulatory text.
+name: free-time-clock
+version: 0.1.0
+regulation_checked: '2026-12-06'
+official_text: https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541
+scope: D&D invoices under 541.2. Carrier/MTO interrelationships and invoices before
+  2024-05-28 are excluded.
+csv:
+  encoding: UTF-8 or UTF-8 with BOM
+  reader: csv.reader(strict=True)
+  preamble: 'Optional leading # lines. Examples require # SYNTHETIC.'
+  headers: Every field must be present exactly once. Column order may vary. Blank
+    cells represent evidence gaps.
+  line_numbers: Physical record starting line, including preamble and embedded newlines.
+  invoice_key:
+  - invoice_id
+  - container_id
+  - fee
+  event_key:
+  - movement_id
+  - container_id
+  - event
+fields:
+  invoice_id:
+    meaning: Stable invoice identifier. Invoice-level values repeat consistently across
+      rows.
+    source: implementation metadata
+  movement_id:
+    meaning: Locally assigned movement ID. A new movement distinguishes reuse of a
+      container.
+    source: implementation metadata
+  billing_party:
+    meaning: Normalized billing party.
+    source: implementation metadata
+  billing_role:
+    meaning: Normalized billing role.
+    source: implementation metadata
+  billed_party:
+    meaning: Normalized billed party.
+    source: implementation metadata
+  billed_role:
+    meaning: Normalized billed role.
+    source: implementation metadata
+  container_id:
+    meaning: Normalized container id.
+    source: 541.6(a)(2)
+  direction:
+    meaning: Normalized direction.
+    source: implementation metadata
+  fee:
+    meaning: Normalized fee.
+    source: implementation metadata
+  bills_of_lading:
+    meaning: Normalized bills of lading.
+    source: 541.6(a)(1)
+  ports_of_discharge:
+    meaning: Normalized ports of discharge.
+    source: 541.6(a)(3)
+  billed_party_basis:
+    meaning: Normalized billed party basis.
+    source: 541.6(a)(4)
+  invoice_date:
+    meaning: Date printed on the invoice. Separate from verified issuance evidence.
+    source: 541.6(b)(1)
+  due_date:
+    meaning: Normalized due date.
+    source: 541.6(b)(2)
+  free_days_allowed:
+    meaning: Invoice-stated allowance. Zero is valid.
+    source: 541.6(b)(3)
+  free_start:
+    meaning: Invoice-stated beginning of free time. Checked against policy when allowance
+      is positive.
+    source: 541.6(b)(4)
+  free_end:
+    meaning: Invoice-stated last free date. For zero allowance, retain the original
+      stated value for review.
+    source: 541.6(b)(5)
+  availability_on:
+    meaning: Normalized availability on.
+    source: 541.6(b)(6)
+  earliest_return_on:
+    meaning: Normalized earliest return on.
+    source: 541.6(b)(7)
+  charged_dates:
+    meaning: Distinct pipe-separated YYYY-MM-DD civil dates printed on or with the
+      invoice.
+    source: 541.6(b)(8)
+  invoice_total:
+    meaning: Full D&D invoice total repeated on each row. All its D&D rows must be
+      supplied. No tax or freight lines.
+    source: 541.6(c)(1)
+  currency:
+    meaning: Normalized currency.
+    source: implementation metadata
+  rate_reference:
+    meaning: Normalized rate reference.
+    source: 541.6(c)(2)
+  specific_rates:
+    meaning: Pipe-separated date=amount entries, one per charged date. Tiers expand
+      to individual dates.
+    source: 541.6(c)(3)
+  dispute_contact:
+    meaning: Normalized dispute contact.
+    source: 541.6(d)(1)
+  dispute_instructions:
+    meaning: Invoice-provided digital means leading to public instructions. Local
+      check tests presence only.
+    source: 541.6(d)(2)
+  request_terms:
+    meaning: Normalized request terms.
+    source: 541.6(d)(3)
+  response_terms:
+    meaning: Normalized response terms.
+    source: 541.6(d)(3)
+  cert_fmc_rules:
+    meaning: Presence of invoice certification re FMC rules, including 46 CFR 545.5.
+      Text retained, truth untested.
+    source: 541.6(e)(1)
+  cert_performance:
+    meaning: Presence of invoice performance certification under section 541.6(e)(2).
+      Text retained, truth untested.
+    source: 541.6(e)(2)
+  issued_on:
+    meaning: Verified issuance date. Required for measuring deadlines. Do not substitute
+      receipt date.
+    source: implementation metadata
+  upstream_issued_on:
+    meaning: Issue date printed on the upstream invoice received by the NVOCC. Section
+      541.7(b) anchor.
+    source: implementation metadata
+  upstream_received_on:
+    meaning: Receipt evidence for context. Does not anchor the section 541.7(b) interval.
+    source: implementation metadata
+  corrected_recipient:
+    meaning: Normalized corrected recipient.
+    source: implementation metadata
+  request_days_from_issue:
+    meaning: Normalized calendar days allowed after issuance; blank means manual review.
+    source: implementation metadata
+  request_deadline:
+    meaning: Explicit last date to request mitigation, refund or waiver, if evidenced.
+    source: implementation metadata
+  response_days_from_receipt:
+    meaning: Normalized calendar days to attempt response after receipt.
+    source: implementation metadata
+  request_received_on:
+    meaning: Date the billing party received the request.
+    source: implementation metadata
+  response_attempted_on:
+    meaning: Recorded attempt to resolve, including an evidenced contact attempt.
+    source: implementation metadata
+  agreed_response_deadline:
+    meaning: Later response date agreed by both parties. Do not populate unilaterally.
+    source: implementation metadata
+  nvocc_notice_on:
+    meaning: Notice to upstream billing party of downstream dispute under section
+      541.7(c).
+    source: implementation metadata
+  upstream_request_deadline:
+    meaning: Original upstream request deadline for testing an additional 30-day extension.
+    source: implementation metadata
+  nvocc_dispute_deadline:
+    meaning: Recorded extended upstream deadline. Extension test is an implementation
+      interpretation.
+    source: implementation metadata
+  policy_ref:
+    meaning: Source for user-selected tariff/agreement model. Rule 541 does not prescribe
+      a universal allowance.
+    source: implementation metadata
+  policy_free_days:
+    meaning: Nonnegative allowance from the supplied policy, bounded to 3660 for this
+      model.
+    source: implementation metadata
+  day_basis:
+    meaning: calendar or business. business means Monday-Friday less closed_dates.
+    source: implementation metadata
+  start_offset:
+    meaning: 0 includes opening event date, 1 begins the next date.
+    source: implementation metadata
+  include_end_day:
+    meaning: yes counts closing event date if eligible, no excludes it.
+    source: implementation metadata
+  closed_dates:
+    meaning: Distinct pipe-separated dates excluded from both free and charge counts.
+    source: implementation metadata
+  billing_coverage:
+    meaning: complete compares full set; partial compares billed dates as a subset
+      of modeled dates.
+    source: implementation metadata
+  data_status:
+    meaning: SYNTHETIC for examples. PRIVATE for locally held normalized records.
+    source: implementation metadata
+events:
+  fields:
+  - movement_id
+  - container_id
+  - event
+  - event_date
+  - source_ref
+  - data_status
+  values:
+  - available
+  - customer_delivery
+  - discharge
+  - earliest_return
+  - empty_release
+  - empty_return
+  - full_return
+  - pickup
+  - vessel_load
+  date_basis: Civil date at the relevant terminal. Retain source timezone and timestamp
+    in source evidence.
+  duplicates: All repeated milestone keys withheld, even if dates match.
+policy:
+  interpretation: User-supplied policy replay. Not a tariff, liability, incentive
+    or legal-compliance decision.
+  anchors:
+    import_demurrage:
+    - available
+    - pickup
+    import_detention:
+    - pickup
+    - empty_return
+    export_demurrage:
+    - full_return
+    - vessel_load
+    export_detention:
+    - empty_release
+    - full_return
+  zero_free_time: No free dates, all eligible occupancy dates are candidates. Free
+    endpoints remain for manual review.
+  max_span_calendar_days: 3660
+  boundary: start_offset and include_end_day explicitly supplied.
+  closures: Explicit exclusions apply to free and charge days. Split billing periods
+    first if they use different policies.
+rules:
+  DD-001:
+    severity: error
+    title: Invoice row cannot be identified or read
+    section: 46 CFR 541.2–541.3, 541.6
+  DD-002:
+    severity: error
+    title: Invoice identifying information needs review
+    section: 46 CFR 541.6(a)
+  DD-003:
+    severity: error
+    title: Invoice timing information needs review
+    section: 46 CFR 541.6(b)
+  DD-004:
+    severity: error
+    title: Invoice rate information needs review
+    section: 46 CFR 541.6(c)
+  DD-005:
+    severity: error
+    title: Invoice dispute information needs review
+    section: 46 CFR 541.6(d)
+  DD-006:
+    severity: error
+    title: Invoice certification needs review
+    section: 46 CFR 541.6(e)
+  DD-007:
+    severity: error
+    title: Invoice rows repeat or disagree
+    section: 46 CFR 541.6(a)–(c)
+  DD-008:
+    severity: error
+    title: Recorded dates are out of order
+    section: 46 CFR 541.6(b), 541.7–541.8
+  DD-009:
+    severity: error
+    title: Direct issuance exceeds 30 calendar days
+    section: 46 CFR 541.7(a)
+  DD-010:
+    severity: error
+    title: NVOCC issuance exceeds 30 calendar days
+    section: 46 CFR 541.7(b)
+  DD-011:
+    severity: error
+    title: Corrected issuance exceeds 30 calendar days
+    section: 46 CFR 541.7(d)
+  DD-012:
+    severity: warning
+    title: Issuance clock lacks a verified input
+    section: 46 CFR 541.7(a), (b), (d)
+  DD-013:
+    severity: error
+    title: Request window is shorter than 30 calendar days
+    section: 46 CFR 541.6(d)(3), 541.8(a)
+  DD-014:
+    severity: warning
+    title: Response timing needs review
+    section: 46 CFR 541.6(d)(3), 541.8(b)
+  DD-015:
+    severity: info
+    title: Dispute timing lacks a measurable input
+    section: 46 CFR 541.7(c), 541.8
+  DD-016:
+    severity: error
+    title: NVOCC notice window is shorter than 30 calendar days
+    section: 46 CFR 541.7(c)
+  DD-017:
+    severity: error
+    title: Event row is invalid or ambiguous
+    section: 46 CFR 541.6(b)(4)–(8)
+  DD-018:
+    severity: info
+    title: Event clock lacks a usable endpoint
+    section: 46 CFR 541.6(b)(4)–(8)
+  DD-019:
+    severity: warning
+    title: Free time differs from the supplied policy model
+    section: 46 CFR 541.6(b)(3)–(5)
+  DD-020:
+    severity: warning
+    title: Billed dates differ from the supplied policy model
+    section: 46 CFR 541.6(b)(8)
+  DD-021:
+    severity: warning
+    title: Invoice date differs from the supporting event
+    section: 46 CFR 541.6(b)(6)–(7)
+  DD-022:
+    severity: warning
+    title: Part 541 scope is excluded or unconfirmed
+    section: 46 CFR 541.2–541.3
+  DD-023:
+    severity: info
+    title: Policy model inputs are missing or unsupported
+    section: 46 CFR 541.6(b)(3)–(5), (8), (c)(2)
+  DD-024:
+    severity: error
+    title: Invoice total differs from date-specific rates
+    section: 46 CFR 541.6(c)(1), (3)
+exit_codes:
+  '0': No error findings
+  '1': One or more error findings; report or draft is still emitted
+  '2': Unreadable input, invalid command, or output error
+measurement: Each row is measured independently. Missing/ambiguous event endpoints
+  withhold replay. Invoice error rows retain evidence spans. Scope-excluded rows omitted.

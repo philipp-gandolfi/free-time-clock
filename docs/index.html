@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>free-time-clock · policy calculator</title>
+<style>
+:root{font:17px/1.55 system-ui,sans-serif;color:#152e3e;background:#f5f3ed}
+body{max-width:1060px;margin:0 auto;padding:40px 24px}
+header{border-top:5px solid #145f64;padding-top:20px}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;letter-spacing:-.045em;margin:.5em 0}
+h2{font-size:1.2rem;margin:.3em 0}p{max-width:76ch}a{color:#145f64}
+main{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;margin:36px 0}
+form,section{background:white;padding:24px;border:1px solid #d4dcd9;border-radius:8px}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-size:.9rem;font-weight:600}input,select{box-sizing:border-box;width:100%;padding:10px;
+border:1px solid #81999b;border-radius:4px;background:white;color:#152e3e;font:inherit;margin-top:5px}
+.wide{grid-column:1/-1}button{font:inherit;background:#145f64;color:white;padding:12px 20px;border:0;
+border-radius:4px;margin-top:20px;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd7c3b;outline-offset:3px}
+.counts{display:flex;gap:28px;border-bottom:1px solid #d4dcd9;padding-bottom:20px}
+strong[data-count]{display:block;font-size:3rem;line-height:1.1}#result{overflow-wrap:anywhere;font-size:.9rem}
+footer{font-size:.8rem;border-top:1px solid #c6d3cf;padding-top:20px}
+@media(max-width:760px){main{grid-template-columns:1fr}fieldset{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+<header><p>free-time-clock</p><h1>Every container has a clock.</h1>
+<p>Replay a supplied free-time policy from an opening event to a closing event.
+Choose the day basis and boundaries recorded in your tariff or agreement.</p></header>
+<main>
+<form aria-label="Free-time policy model">
+<h2>Policy inputs</h2><p>SYNTHETIC example. Dates are terminal-local civil dates.</p>
+<fieldset>
+<label>Opening event date<input type="date" name="start" value="2026-11-01" required></label>
+<label>Closing event date<input type="date" name="end" value="2026-11-06" required></label>
+<label>Allowed free days<input type="number" name="free" min="0" max="3660" step="1" value="4" required></label>
+<label>Day basis<select name="basis"><option value="calendar">Calendar days</option>
+<option value="business">Monday–Friday</option></select></label>
+<label>Counting begins<select name="offset"><option value="0">On opening date</option>
+<option value="1">On next date</option></select></label>
+<label>Closing day<select name="includeEnd"><option value="yes">Included when eligible</option>
+<option value="no">Excluded</option></select></label>
+<label class="wide">Closed dates, YYYY-MM-DD, separated by commas<input name="closed" value="" autocomplete="off"></label>
+</fieldset><button type="submit">Calculate days</button>
+</form>
+<section aria-labelledby="results-heading"><h2 id="results-heading">Counted dates</h2>
+<div class="counts"><p><strong data-count id="free-count">—</strong>Free days</p>
+<p><strong data-count id="charge-count">—</strong>Modeled charge days</p></div>
+<p id="result" role="status" aria-live="polite"></p>
+<p>Free days may extend beyond the closing event. Charges require an eligible date
+after the free allowance. Closures apply to both parts of this simple model.
+The model horizon is 3,660 calendar days.</p></section>
+</main>
+<p>Interpretation of user-supplied terms. Part 541 specifies invoice information
+and billing practices. Allowances, closures, event boundaries, extensions and
+rate tiers need the applicable policy and evidence. Not legal advice.</p>
+<p><a href="https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541">Read 46 CFR Part 541</a></p>
+<footer>Independent open-source project. Not affiliated with or endorsed by the Federal Maritime Commission or any carrier, marine terminal operator or port.
+<p>Apache 2.0 · Runs locally in your browser · No tracking or cookies</p></footer>
+<script src="calc.js"></script>
+</html>

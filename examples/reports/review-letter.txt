@@ -1,0 +1,24 @@
+SYNTHETIC — UNSENT DRAFT
+
+Not legal advice.
+
+Subject: Request for review of invoice SYNTHETIC-REVIEW-001
+
+To the billing review team,
+
+Please review the recorded information for this invoice and consider correction where your review supports it. The attached check of normalized records found:
+
+- Line 3, billed_party_basis. Invoice identifying information needs review. Normalized invoice field is empty; verify the original invoice and attachments. Reference 46 CFR 541.6(a)(4).
+- Line 3, dispute_instructions. Invoice dispute information needs review. Normalized invoice field is empty; verify the original invoice and attachments. Reference 46 CFR 541.6(d)(2).
+- Line 3, cert_fmc_rules. Invoice certification needs review. Normalized invoice field is empty; verify the original invoice and attachments. Reference 46 CFR 541.6(e)(1).
+- Line 3, issued_on. Direct issuance exceeds 30 calendar days. Recorded issuance interval is 31 calendar days; threshold is 30. Reference 46 CFR 541.7(a).
+- Line 3, request_days_from_issue. Request window is shorter than 30 calendar days. Normalized request terms allow fewer than 30 calendar days. Reference 46 CFR 541.6(d)(3), 541.8(a).
+- Line 3, request_deadline. Request window is shorter than 30 calendar days. Recorded request deadline is fewer than 30 calendar days after issuance. Reference 46 CFR 541.6(d)(3), 541.8(a).
+- Line 3, request_received_on. Dispute timing lacks a measurable input. No request receipt recorded; response attempt interval is unmeasured. Reference 46 CFR 541.7(c), 541.8.
+- Line 3, free_time. Free time differs from the supplied policy model. Invoice free-time fields differ from event replay under the supplied policy. Reference 46 CFR 541.6(b)(3)–(5).
+- Line 3, charged_dates. Billed dates differ from the supplied policy model. Billed dates and modeled eligible dates differ. Review closures, exemptions and policy. Reference 46 CFR 541.6(b)(8).
+- Line 3, invoice_total. Invoice total differs from date-specific rates. Invoice total differs from the sum of date-specific rates across its rows. Reference 46 CFR 541.6(c)(1), (3).
+
+The event file should also be reviewed for missing or ambiguous milestones. Please confirm the original invoice contents, issue-date evidence, applicable tariff or agreement, and the process and deadline for this request. These observations are offered for review of the record. Please explain any difference and provide the supporting dates and rate calculation.
+
+Thank you.

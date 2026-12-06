@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized D&D milestone row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "movement_id",
+    "container_id",
+    "event",
+    "event_date",
+    "source_ref",
+    "data_status"
+  ],
+  "properties": {
+    "movement_id": {
+      "type": "string"
+    },
+    "container_id": {
+      "type": "string"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "available",
+        "customer_delivery",
+        "discharge",
+        "earliest_return",
+        "empty_release",
+        "empty_return",
+        "full_return",
+        "pickup",
+        "vessel_load"
+      ]
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "SYNTHETIC",
+        "PRIVATE"
+      ]
+    }
+  }
+}

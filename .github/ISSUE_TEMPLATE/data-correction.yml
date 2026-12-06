@@ -1,24 +1,28 @@
-name: A fact, date or source is wrong
-description: Point to the sentence or the row and to the public source that shows the correct value.
+name: A rule, date or source is wrong
+description: Point to the rule, the claim or the row, and to the official text that shows the correct reading.
 labels: ["data-correction"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Issues are public: keep real invoices, container numbers, names, account details and correspondence out of this form. SYNTHETIC rows are enough.
   - type: input
     id: where
     attributes:
       label: Where
-      description: File and line, or the claim ID in square brackets, for example [ABC-004].
+      description: The rule (for example `DD-009`), the claim ID in square brackets (for example [FT-003]) or the file and line.
     validations:
       required: true
   - type: textarea
-    id: correct
-    attributes:
-      label: What is correct
-    validations:
-      required: true
-  - type: input
     id: source
     attributes:
-      label: Public source
-      description: A link to the official document, dataset or page.
+      label: Official source and effective date
+      description: The section of 46 CFR part 541, the FMC notice or the tariff provision, with a link.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: SYNTHETIC input, actual finding and expected finding
     validations:
       required: true
