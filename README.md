@@ -8,7 +8,7 @@ Independent open-source project. Not affiliated with or endorsed by the Federal 
 
 Status: `alpha` · Apache 2.0 · Python 3.11–3.13 · standard-library runtime · SYNTHETIC data only.
 [Case study](case-study/) · [SYNTHETIC report](examples/reports/review.md) ·
-[Browser calculator source](docs/index.html).
+[Browser calculator](https://philipp-gandolfi.github.io/free-time-clock/) ([source](docs/index.html)).
 
 ## Try it in five minutes
 
@@ -35,7 +35,7 @@ python -m pip install -e .
 free-time-clock check examples/invoices.csv examples/events.csv --as-of 2026-12-06
 ```
 
-Open `docs/index.html` directly for the calculator. It runs locally.
+The calculator runs [online](https://philipp-gandolfi.github.io/free-time-clock/), or open `docs/index.html` directly to run it locally.
 
 ## What you will see
 
