@@ -19,7 +19,7 @@ concurrency:
 
 env:
   # One command that must work from the installed wheel.
-  SMOKE_COMMAND: example-project
+  SMOKE_COMMAND: free-time-clock --help
 
 jobs:
   build:

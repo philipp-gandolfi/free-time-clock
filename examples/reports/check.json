@@ -1,0 +1,221 @@
+{
+  "data_status": "SYNTHETIC",
+  "as_of": "2026-12-06",
+  "limits": "Interpretation of normalized evidence. Verify the original invoice, attachments, policy and issue-date evidence. Empty extracted fields can reflect extraction gaps. Certification presence is checked; truth and liability require human review. Not legal advice. No determination of an amount payable.",
+  "regulation": "https://www.ecfr.gov/current/title-46/chapter-IV/subchapter-B/part-541",
+  "invoice_rows": 3,
+  "event_rows": 7,
+  "findings": [
+    {
+      "rule": "DD-015",
+      "file": "invoices.csv",
+      "line": 3,
+      "field": "request_received_on",
+      "detail": "No request receipt recorded; response attempt interval is unmeasured.",
+      "section": "541.7(c), 541.8",
+      "severity": "info",
+      "title": "Dispute timing lacks a measurable input"
+    },
+    {
+      "rule": "DD-015",
+      "file": "invoices.csv",
+      "line": 4,
+      "field": "request_received_on",
+      "detail": "No request receipt recorded; response attempt interval is unmeasured.",
+      "section": "541.7(c), 541.8",
+      "severity": "info",
+      "title": "Dispute timing lacks a measurable input"
+    },
+    {
+      "rule": "DD-015",
+      "file": "invoices.csv",
+      "line": 5,
+      "field": "request_received_on",
+      "detail": "No request receipt recorded; response attempt interval is unmeasured.",
+      "section": "541.7(c), 541.8",
+      "severity": "info",
+      "title": "Dispute timing lacks a measurable input"
+    }
+  ],
+  "measurements": {
+    "3": [
+      {
+        "name": "invoice_lag",
+        "start_field": "last charged date",
+        "end_field": "invoice_date",
+        "start": "2026-11-06",
+        "end": "2026-11-30",
+        "basis": "calendar",
+        "days": 24,
+        "exclusion": ""
+      },
+      {
+        "name": "issuance_clock",
+        "start_field": "last charged date",
+        "end_field": "issued_on",
+        "start": "2026-11-06",
+        "end": "2026-11-30",
+        "basis": "calendar",
+        "days": 24,
+        "exclusion": ""
+      },
+      {
+        "name": "free_time",
+        "start_field": "first eligible free date or counting start",
+        "end_field": "last eligible free date or counting start",
+        "start": "2026-11-01",
+        "end": "2026-11-04",
+        "basis": "calendar",
+        "days": 4,
+        "exclusion": ""
+      },
+      {
+        "name": "chargeable_days",
+        "start_field": "counting_start after free time, capped at end event",
+        "end_field": "closing event",
+        "start": "2026-11-05",
+        "end": "2026-11-06",
+        "basis": "calendar",
+        "days": 2,
+        "exclusion": ""
+      }
+    ],
+    "4": [
+      {
+        "name": "invoice_lag",
+        "start_field": "last charged date",
+        "end_field": "invoice_date",
+        "start": "2026-11-06",
+        "end": "2026-12-01",
+        "basis": "calendar",
+        "days": 25,
+        "exclusion": ""
+      },
+      {
+        "name": "issuance_clock",
+        "start_field": "upstream_issued_on",
+        "end_field": "issued_on",
+        "start": "2026-11-06",
+        "end": "2026-12-01",
+        "basis": "calendar",
+        "days": 25,
+        "exclusion": ""
+      },
+      {
+        "name": "free_time",
+        "start_field": "first eligible free date or counting start",
+        "end_field": "last eligible free date or counting start",
+        "start": "2026-11-01",
+        "end": "2026-11-04",
+        "basis": "calendar",
+        "days": 4,
+        "exclusion": ""
+      },
+      {
+        "name": "chargeable_days",
+        "start_field": "counting_start after free time, capped at end event",
+        "end_field": "closing event",
+        "start": "2026-11-05",
+        "end": "2026-11-06",
+        "basis": "calendar",
+        "days": 2,
+        "exclusion": ""
+      }
+    ],
+    "5": [
+      {
+        "name": "invoice_lag",
+        "start_field": "last charged date",
+        "end_field": "invoice_date",
+        "start": "2026-11-06",
+        "end": "2026-11-30",
+        "basis": "calendar",
+        "days": 24,
+        "exclusion": ""
+      },
+      {
+        "name": "issuance_clock",
+        "start_field": "last charged date",
+        "end_field": "issued_on",
+        "start": "2026-11-06",
+        "end": "2026-11-30",
+        "basis": "calendar",
+        "days": 24,
+        "exclusion": ""
+      },
+      {
+        "name": "free_time",
+        "start_field": "first eligible free date or counting start",
+        "end_field": "last eligible free date or counting start",
+        "start": "2026-11-01",
+        "end": "2026-11-04",
+        "basis": "calendar",
+        "days": 4,
+        "exclusion": ""
+      },
+      {
+        "name": "chargeable_days",
+        "start_field": "counting_start after free time, capped at end event",
+        "end_field": "closing event",
+        "start": "2026-11-05",
+        "end": "2026-11-06",
+        "basis": "calendar",
+        "days": 2,
+        "exclusion": ""
+      }
+    ]
+  },
+  "modeled_dates": {
+    "3": {
+      "start_event": "2026-11-01",
+      "end_event": "2026-11-06",
+      "counting_start": "2026-11-01",
+      "end_included": true,
+      "basis": "calendar",
+      "free_dates": [
+        "2026-11-01",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04"
+      ],
+      "candidate_dates": [
+        "2026-11-05",
+        "2026-11-06"
+      ]
+    },
+    "4": {
+      "start_event": "2026-11-01",
+      "end_event": "2026-11-06",
+      "counting_start": "2026-11-01",
+      "end_included": true,
+      "basis": "calendar",
+      "free_dates": [
+        "2026-11-01",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04"
+      ],
+      "candidate_dates": [
+        "2026-11-05",
+        "2026-11-06"
+      ]
+    },
+    "5": {
+      "start_event": "2026-11-01",
+      "end_event": "2026-11-06",
+      "counting_start": "2026-11-01",
+      "end_included": true,
+      "basis": "calendar",
+      "free_dates": [
+        "2026-11-01",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04"
+      ],
+      "candidate_dates": [
+        "2026-11-05",
+        "2026-11-06"
+      ]
+    }
+  }
+}

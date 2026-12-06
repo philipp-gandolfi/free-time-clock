@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the software and the original regulation."
+title: free-time-clock
+version: 0.1.0
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Gandolfi
+    given-names: Philipp
+    orcid: "https://orcid.org/0009-0001-6326-384X"

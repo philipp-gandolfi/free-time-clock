@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized D&D invoice row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "invoice_id",
+    "movement_id",
+    "billing_party",
+    "billing_role",
+    "billed_party",
+    "billed_role",
+    "container_id",
+    "direction",
+    "fee",
+    "bills_of_lading",
+    "ports_of_discharge",
+    "billed_party_basis",
+    "invoice_date",
+    "due_date",
+    "free_days_allowed",
+    "free_start",
+    "free_end",
+    "availability_on",
+    "earliest_return_on",
+    "charged_dates",
+    "invoice_total",
+    "currency",
+    "rate_reference",
+    "specific_rates",
+    "dispute_contact",
+    "dispute_instructions",
+    "request_terms",
+    "response_terms",
+    "cert_fmc_rules",
+    "cert_performance",
+    "issued_on",
+    "upstream_issued_on",
+    "upstream_received_on",
+    "corrected_recipient",
+    "request_days_from_issue",
+    "request_deadline",
+    "response_days_from_receipt",
+    "request_received_on",
+    "response_attempted_on",
+    "agreed_response_deadline",
+    "nvocc_notice_on",
+    "upstream_request_deadline",
+    "nvocc_dispute_deadline",
+    "policy_ref",
+    "policy_free_days",
+    "day_basis",
+    "start_offset",
+    "include_end_day",
+    "closed_dates",
+    "billing_coverage",
+    "data_status"
+  ],
+  "properties": {
+    "invoice_id": {
+      "type": "string",
+      "description": "Stable invoice identifier. Invoice-level values repeat consistently across rows."
+    },
+    "movement_id": {
+      "type": "string",
+      "description": "Locally assigned movement ID. A new movement distinguishes reuse of a container."
+    },
+    "billing_party": {
+      "type": "string",
+      "description": "Normalized billing party."
+    },
+    "billing_role": {
+      "type": "string",
+      "description": "Normalized billing role.",
+      "enum": [
+        "VOCC",
+        "MTO",
+        "NVOCC",
+        "OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "billed_party": {
+      "type": "string",
+      "description": "Normalized billed party."
+    },
+    "billed_role": {
+      "type": "string",
+      "description": "Normalized billed role.",
+      "enum": [
+        "VOCC",
+        "MTO",
+        "NVOCC",
+        "OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "container_id": {
+      "type": "string",
+      "description": "Normalized container id."
+    },
+    "direction": {
+      "type": "string",
+      "description": "Normalized direction.",
+      "enum": [
+        "import",
+        "export"
+      ]
+    },
+    "fee": {
+      "type": "string",
+      "description": "Normalized fee.",
+      "enum": [
+        "demurrage",
+        "detention"
+      ]
+    },
+    "bills_of_lading": {
+      "type": "string",
+      "description": "Normalized bills of lading."
+    },
+    "ports_of_discharge": {
+      "type": "string",
+      "description": "Normalized ports of discharge."
+    },
+    "billed_party_basis": {
+      "type": "string",
+      "description": "Normalized billed party basis."
+    },
+    "invoice_date": {
+      "type": "string",
+      "description": "Date printed on the invoice. Separate from verified issuance evidence.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "due_date": {
+      "type": "string",
+      "description": "Normalized due date.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "free_days_allowed": {
+      "type": "string",
+      "description": "Invoice-stated allowance. Zero is valid.",
+      "pattern": "^([0-9]{1,6})?$"
+    },
+    "free_start": {
+      "type": "string",
+      "description": "Invoice-stated beginning of free time. Checked against policy when allowance is positive.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "free_end": {
+      "type": "string",
+      "description": "Invoice-stated last free date. For zero allowance, retain the original stated value for review.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "availability_on": {
+      "type": "string",
+      "description": "Normalized availability on.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "earliest_return_on": {
+      "type": "string",
+      "description": "Normalized earliest return on.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "charged_dates": {
+      "type": "string",
+      "description": "Distinct pipe-separated YYYY-MM-DD civil dates printed on or with the invoice."
+    },
+    "invoice_total": {
+      "type": "string",
+      "description": "Full D&D invoice total repeated on each row. All its D&D rows must be supplied. No tax or freight lines."
+    },
+    "currency": {
+      "type": "string",
+      "description": "Normalized currency.",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "rate_reference": {
+      "type": "string",
+      "description": "Normalized rate reference."
+    },
+    "specific_rates": {
+      "type": "string",
+      "description": "Pipe-separated date=amount entries, one per charged date. Tiers expand to individual dates."
+    },
+    "dispute_contact": {
+      "type": "string",
+      "description": "Normalized dispute contact."
+    },
+    "dispute_instructions": {
+      "type": "string",
+      "description": "Invoice-provided digital means leading to public instructions. Local check tests presence only."
+    },
+    "request_terms": {
+      "type": "string",
+      "description": "Normalized request terms."
+    },
+    "response_terms": {
+      "type": "string",
+      "description": "Normalized response terms."
+    },
+    "cert_fmc_rules": {
+      "type": "string",
+      "description": "Presence of invoice certification re FMC rules, including 46 CFR 545.5. Text retained, truth untested."
+    },
+    "cert_performance": {
+      "type": "string",
+      "description": "Presence of invoice performance certification under section 541.6(e)(2). Text retained, truth untested."
+    },
+    "issued_on": {
+      "type": "string",
+      "description": "Verified issuance date. Required for measuring deadlines. Do not substitute receipt date.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "upstream_issued_on": {
+      "type": "string",
+      "description": "Issue date printed on the upstream invoice received by the NVOCC. Section 541.7(b) anchor.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "upstream_received_on": {
+      "type": "string",
+      "description": "Receipt evidence for context. Does not anchor the section 541.7(b) interval.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "corrected_recipient": {
+      "type": "string",
+      "description": "Normalized corrected recipient.",
+      "enum": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "request_days_from_issue": {
+      "type": "string",
+      "description": "Normalized calendar days allowed after issuance; blank means manual review.",
+      "pattern": "^([0-9]{1,6})?$"
+    },
+    "request_deadline": {
+      "type": "string",
+      "description": "Explicit last date to request mitigation, refund or waiver, if evidenced.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "response_days_from_receipt": {
+      "type": "string",
+      "description": "Normalized calendar days to attempt response after receipt.",
+      "pattern": "^([0-9]{1,6})?$"
+    },
+    "request_received_on": {
+      "type": "string",
+      "description": "Date the billing party received the request.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "response_attempted_on": {
+      "type": "string",
+      "description": "Recorded attempt to resolve, including an evidenced contact attempt.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "agreed_response_deadline": {
+      "type": "string",
+      "description": "Later response date agreed by both parties. Do not populate unilaterally.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "nvocc_notice_on": {
+      "type": "string",
+      "description": "Notice to upstream billing party of downstream dispute under section 541.7(c).",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "upstream_request_deadline": {
+      "type": "string",
+      "description": "Original upstream request deadline for testing an additional 30-day extension.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "nvocc_dispute_deadline": {
+      "type": "string",
+      "description": "Recorded extended upstream deadline. Extension test is an implementation interpretation.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      ]
+    },
+    "policy_ref": {
+      "type": "string",
+      "description": "Source for user-selected tariff/agreement model. Rule 541 does not prescribe a universal allowance."
+    },
+    "policy_free_days": {
+      "type": "string",
+      "description": "Nonnegative allowance from the supplied policy, bounded to 3660 for this model.",
+      "pattern": "^([0-9]{1,6})?$"
+    },
+    "day_basis": {
+      "type": "string",
+      "description": "calendar or business. business means Monday-Friday less closed_dates.",
+      "enum": [
+        "",
+        "calendar",
+        "business"
+      ]
+    },
+    "start_offset": {
+      "type": "string",
+      "description": "0 includes opening event date, 1 begins the next date.",
+      "enum": [
+        "",
+        "0",
+        "1"
+      ]
+    },
+    "include_end_day": {
+      "type": "string",
+      "description": "yes counts closing event date if eligible, no excludes it.",
+      "enum": [
+        "",
+        "yes",
+        "no"
+      ]
+    },
+    "closed_dates": {
+      "type": "string",
+      "description": "Distinct pipe-separated dates excluded from both free and charge counts."
+    },
+    "billing_coverage": {
+      "type": "string",
+      "description": "complete compares full set; partial compares billed dates as a subset of modeled dates.",
+      "enum": [
+        "",
+        "complete",
+        "partial"
+      ]
+    },
+    "data_status": {
+      "type": "string",
+      "description": "SYNTHETIC for examples. PRIVATE for locally held normalized records.",
+      "enum": [
+        "SYNTHETIC",
+        "PRIVATE"
+      ]
+    }
+  }
+}

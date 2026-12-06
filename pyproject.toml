@@ -3,14 +3,15 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "example-project"
+name = "free-time-clock"
 version = "0.1.0"
-description = "One sentence: what it shows, on which data."
+description = "Checks demurrage and detention invoices against the dates and the information the rules require."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "Philipp Gandolfi", email = "philipp.gandolfi@gmail.com"}]
+keywords = ["demurrage", "detention", "freight", "invoices", "46 CFR 541", "data contract"]
 classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -20,13 +21,14 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest>=8", "hypothesis>=6"]
+test = ["pytest>=8", "hypothesis>=6", "pyyaml>=6", "jsonschema>=4.23"]
 
 [project.scripts]
-example-project = "example_project.cli:main"
+free-time-clock = "free_time_clock.cli:main"
 
 [project.urls]
-Source = "https://github.com/philipp-gandolfi/example-project"
+Source = "https://github.com/philipp-gandolfi/free-time-clock"
+Changelog = "https://github.com/philipp-gandolfi/free-time-clock/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -34,7 +36,7 @@ where = ["src"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src", "tests", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -43,7 +45,7 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.11"
 strict = true
 mypy_path = "src"
-packages = ["example_project"]
+packages = ["free_time_clock"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

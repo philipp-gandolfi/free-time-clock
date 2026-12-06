@@ -1,5 +1,5 @@
 name: Use it with your data
-description: You run a team, an agency or a company and want to measure your own records. Tell us which fields you have, and we map them to the contract.
+description: You run billing review at a forwarder, an NVOCC, an importer or a trucking company and want to check your own D&D invoices. Tell us which fields you have, and we map them to the contract.
 labels: ["use-with-your-data"]
 body:
   - type: markdown
@@ -10,7 +10,7 @@ body:
     id: organization
     attributes:
       label: Kind of organization
-      placeholder: City finance department, county agency, nonprofit provider, freight forwarder
+      placeholder: Freight forwarder, NVOCC, importer, exporter, trucking company
   - type: textarea
     id: fields
     attributes:
@@ -22,7 +22,7 @@ body:
     id: question
     attributes:
       label: What you want to measure
-      description: For example the days from receipt to payment, or the share of records within a target.
+      description: For example the days from the last charge date to the invoice, or the free days under your tariff.
     validations:
       required: true
   - type: textarea

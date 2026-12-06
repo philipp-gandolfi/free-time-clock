@@ -14,9 +14,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tests:
-    # The job names "Python 3.11" to "Python 3.13" are the required checks
-    # in .github/rulesets/protect-main.json. Rename both together.
+  python:
+    # The job names "Python 3.11" to "Python 3.13", "Calculator" and "Claims
+    # ledger" are the required checks in .github/rulesets/protect-main.json.
+    # Rename both together.
     name: Python ${{ matrix.python }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -37,7 +38,42 @@ jobs:
         run: ruff check . && ruff format --check .
       - name: mypy (strict)
         run: mypy
-      - name: Tests
+      - name: Test suite
         run: pytest -q
-      - name: The demo command runs
-        run: example-project
+      - name: The clean SYNTHETIC invoices pass
+        run: free-time-clock check examples/invoices.csv examples/events.csv --as-of 2026-12-06 --output check-report.md
+      - name: The SYNTHETIC review invoices fail with findings
+        run: |
+          if free-time-clock check examples/review-invoices.csv examples/events.csv --as-of 2026-12-06 --output review-report.md; then
+            echo "the review invoices should fail"; exit 1
+          fi
+          grep -q "DD-0" review-report.md
+      - name: Reports match the examples
+        run: python scripts/build_reports.py --check
+
+  calculator:
+    name: Calculator
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Same reference values as the Python package
+        run: node --test tests/js/calc.test.cjs
+
+  claims:
+    name: Claims ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: philipp-gandolfi/claims-ledger-check@0ffe80b5f62d379288911dc1e909c0dde9c75c56 # v1.0.0
+        with:
+          ledger: case-study/claims-ledger.md
+          reports: "README.md case-study/README.md"

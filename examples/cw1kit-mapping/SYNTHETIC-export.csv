@@ -1,0 +1,4 @@
+# SYNTHETIC
+movement_key,box_key,milestone_key,occurred_at,terminal_timezone,evidence_reference,data_status
+SYNTHETIC-MOVE-001,QZVU0000017,MODEL_AVAILABLE,2026-11-01T07:00:00Z,America/Los_Angeles,cw1-ref:SYNTHETIC/MODEL_AVAILABLE,SYNTHETIC
+SYNTHETIC-MOVE-001,QZVU0000017,MODEL_PICKUP,2026-11-06T20:00:00Z,America/Los_Angeles,cw1-ref:SYNTHETIC/MODEL_PICKUP,SYNTHETIC

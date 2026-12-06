@@ -6,7 +6,7 @@ body:
     id: command
     attributes:
       label: Command you ran
-      placeholder: example-project --scenario regular
+      placeholder: free-time-clock check examples/invoices.csv examples/events.csv
     validations:
       required: true
   - type: textarea
