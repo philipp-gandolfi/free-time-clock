@@ -19,11 +19,15 @@ border-radius:4px;margin-top:20px;cursor:pointer}button:focus-visible,input:focu
 .counts{display:flex;gap:28px;border-bottom:1px solid #d4dcd9;padding-bottom:20px}
 strong[data-count]{display:block;font-size:3rem;line-height:1.1}#result{overflow-wrap:anywhere;font-size:.9rem}
 footer{font-size:.8rem;border-top:1px solid #c6d3cf;padding-top:20px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid #d4dcd9}
+caption{text-align:left;font-weight:600;margin-bottom:8px}
 @media(max-width:760px){main{grid-template-columns:1fr}fieldset{grid-template-columns:1fr}.wide{grid-column:auto}}
 </style>
 <header><p>free-time-clock</p><h1>Every container has a clock.</h1>
 <p>Replay a supplied free-time policy from an opening event to a closing event.
-Choose the day basis and boundaries recorded in your tariff or agreement.</p></header>
+Choose the day basis and boundaries recorded in your tariff or agreement.</p>
+<nav aria-label="Project links"><a href="https://github.com/philipp-gandolfi/free-time-clock#readme">Guide and source code</a> ·
+<a href="https://github.com/philipp-gandolfi/free-time-clock/issues/new/choose">Report a problem</a></nav></header>
 <main>
 <form aria-label="Free-time policy model">
 <h2>Policy inputs</h2><p>SYNTHETIC example. Dates are terminal-local civil dates.</p>
@@ -48,6 +52,27 @@ Choose the day basis and boundaries recorded in your tariff or agreement.</p></h
 after the free allowance. Closures apply to both parts of this simple model.
 The model horizon is 3,660 calendar days.</p></section>
 </main>
+<section aria-labelledby="quickstart-heading">
+<h2 id="quickstart-heading">Try the example, then choose your events</h2>
+<p>The prefilled SYNTHETIC example uses four free calendar days, November 1–4,
+2026. With November 6 included as the closing day, the modeled charge dates are
+November 5 and 6: four free days and two modeled charge days.</p>
+<table><caption>Event pairs used by the Python package</caption>
+<thead><tr><th scope="col">Movement and fee</th><th scope="col">Opening event</th><th scope="col">Closing event</th></tr></thead>
+<tbody>
+<tr><th scope="row">Import demurrage</th><td>Availability</td><td>Pickup</td></tr>
+<tr><th scope="row">Import detention</th><td>Pickup</td><td>Empty return</td></tr>
+<tr><th scope="row">Export demurrage</th><td>Full return</td><td>Vessel load</td></tr>
+<tr><th scope="row">Export detention</th><td>Empty release</td><td>Full return</td></tr>
+</tbody></table>
+<p>These pairs are model conventions. Confirm the applicable events, day basis,
+closures and counting boundaries against your tariff or agreement before changing
+the inputs. This form counts dates; the Python package provides invoice evidence
+checks and reports. See the <a href="https://github.com/philipp-gandolfi/free-time-clock#try-it-in-five-minutes">five-minute guide</a>.</p>
+<p>When reporting a problem, include the policy settings, expected dates and actual
+dates using a SYNTHETIC example. Keep real invoice documents, container identifiers
+and private correspondence out of public issues.</p>
+</section>
 <p>Interpretation of user-supplied terms. Part 541 specifies invoice information
 and billing practices. Allowances, closures, event boundaries, extensions and
 rate tiers need the applicable policy and evidence. Not legal advice.</p>
