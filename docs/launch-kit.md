@@ -1,6 +1,9 @@
 # Project introduction and feedback kit
 
-Prepared December 11, 2026. The posts below are drafts, not a record of publication.
+Prepared December 11, 2026. The texts below are reusable drafts. A revised German
+version was published on LinkedIn on December 12, 2026:
+https://www.linkedin.com/feed/update/urn:li:activity:7537456022224011264/
+The English draft has not been published.
 
 ## LinkedIn draft (German)
 
@@ -79,7 +82,7 @@ No collaborator is attributed by this document.
 | Statement | Source and verification rule | Evidence status |
 |---|---|---|
 | Four free dates and two modeled charge dates in the default example | `tests/fixtures/policy-vectors.json`, first case; run `node --test tests/js/calc.test.cjs` and compare exact date arrays | SYNTHETIC test result; not production evidence |
-| Excluding November 6 leaves November 5 chargeable under the same settings | Run `replayPolicy` with the first vector and `includeEnd: false`; compare the exact charge-date array with `["2026-11-05"]` | SYNTHETIC model result |
+| Excluding November 6 leaves November 5 chargeable under the same settings | `tests/fixtures/policy-vectors.json`, second case; the Python and JavaScript suites compare the exact free and charge-date arrays | SYNTHETIC test result; not production evidence |
 | Import/export event pairs | README, data-contract event table; compare all four pairs with the calculator guide | Documented model conventions; verify applicability against the actual agreement |
 | Python invoice checks and evidence spans | README rule table `DD-001`–`DD-024` and `examples/reports/review.md` | Repository documentation and SYNTHETIC examples |
 | Alpha and no measured production accuracy or savings | README status and Honest limits | Stated project limitation |
@@ -103,3 +106,13 @@ Use existing channels and no paid promotion for this introduction. Record actual
 owner/collaborator time and any metered tooling charges before judging its cost;
 no hourly rate or full cost has been assumed. Continue based on useful feedback,
 not the badge alone. This is a project introduction, not an operational pilot.
+
+## Closing-day acceptance case
+
+On December 12, 2026, Philipp Gandolfi selected the following acceptance case:
+November 1–6, 2026, four free calendar days from the opening date, closing day
+excluded; only November 5 is a modeled charge date. Codex implemented the shared
+reference vector so both Python and JavaScript check that exact result.
+The free dates remain November 1–4. This records a human-specified expectation
+and AI implementation; it does not claim a second human contributor or guarantee
+any GitHub achievement.

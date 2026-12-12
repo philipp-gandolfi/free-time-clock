@@ -2,6 +2,7 @@
   "data_status": "SYNTHETIC",
   "cases": [
     {"start":"2026-11-01","end":"2026-11-06","freeDays":4,"basis":"calendar","offset":0,"includeEnd":true,"closed":[],"free":["2026-11-01","2026-11-02","2026-11-03","2026-11-04"],"charges":["2026-11-05","2026-11-06"]},
+    {"start":"2026-11-01","end":"2026-11-06","freeDays":4,"basis":"calendar","offset":0,"includeEnd":false,"closed":[],"free":["2026-11-01","2026-11-02","2026-11-03","2026-11-04"],"charges":["2026-11-05"]},
     {"start":"2026-11-06","end":"2026-11-10","freeDays":1,"basis":"business","offset":0,"includeEnd":false,"closed":["2026-11-09"],"free":["2026-11-06"],"charges":[]},
     {"start":"2026-11-01","end":"2026-11-01","freeDays":0,"basis":"calendar","offset":0,"includeEnd":true,"closed":[],"free":[],"charges":["2026-11-01"]},
     {"start":"2026-11-01","end":"2026-11-01","freeDays":0,"basis":"calendar","offset":1,"includeEnd":true,"closed":[],"free":[],"charges":[]},
