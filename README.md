@@ -4,6 +4,8 @@
 
 **Every container has a clock. free-time-clock checks the dates and information behind a demurrage or detention invoice, line by line, and names the rule behind each finding.**
 
+**For freight buyers: [the 25-invoice check](OFFER.md).** Send 25 demurrage and detention invoices, and within five U.S. business days of receiving the full set you get one answer for each: pay, dispute, or cannot say, with the rule behind every finding.
+
 Independent open-source project. Not affiliated with or endorsed by the Federal Maritime Commission or any carrier, marine terminal operator or port.
 
 Status: `alpha` · Apache 2.0 · Python 3.11–3.13 · standard-library runtime · SYNTHETIC data only.

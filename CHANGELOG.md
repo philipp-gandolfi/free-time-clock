@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `OFFER.md`: the 25-invoice check, a hand review of 25 demurrage and detention invoices with one answer for each (pay, dispute or cannot say) and the rule behind every finding. One sentence at the top of the README links to it.
+
 ## 0.1.0
 
 First version.
